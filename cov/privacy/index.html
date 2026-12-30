@@ -405,9 +405,9 @@
     <img class="app-logo" src="https://mock-n3.github.io/cov/icon.svg" alt="" width="56" height="56">
     <div class="app-name">CO[:V]</div>
     <h1 class="page-title">Privacy Policy / プライバシーポリシー</h1>
-    <div class="version-badge">v1.1.5</div>
+    <div class="version-badge">Chrome v1.1.6 / Mac v0.1.1</div>
     <div class="last-updated">
-      Last updated / 最終更新日: 2026-12-26
+      Last updated / 最終更新日: 2026-12-30
     </div>
   </div>
 </header>
@@ -427,27 +427,28 @@
   <div class="summary-card">
     <h3>要約</h3>
     <div class="summary-item"><span class="summary-icon">&#x2714;</span> 通常のタスク管理では、タスクデータを外部へ送信しません</div>
-    <div class="summary-item"><span class="summary-icon">&#x2714;</span> すべてのデータはお使いのブラウザまたはローカルファイルに保存されます</div>
+    <div class="summary-item"><span class="summary-icon">&#x2714;</span> すべてのデータはお使いのブラウザ、またはお使いの端末のファイルに保存されます</div>
     <div class="summary-item"><span class="summary-icon">&#x2714;</span> アナリティクス・トラッキングは導入していません</div>
     <div class="summary-item"><span class="summary-icon">&#x2714;</span> ユーザーアカウントやサーバー側ストレージはありません</div>
-    <div class="summary-item"><span class="summary-icon">&#x2714;</span> 任意のMac向けAIアシスト（AI日付診断を含む）は、事前説明と同意後に必要最小限のタスク情報だけをOpenAIへ送信します</div>
+    <div class="summary-item"><span class="summary-icon">&#x2714;</span> 任意のAIアシストは、事前の説明と同意のあとに実行した場合だけ、必要な情報をAIの提供元へ送信します（Chrome拡張機能はOpenAI、MacアプリはOpenAIかAnthropicのうち選んだほう）</div>
   </div>
 
   <section class="section">
     <h2 class="section-title">1. はじめに</h2>
     <p>
-      本プライバシーポリシーは、Chrome拡張機能「CO[:V]」（以下「本拡張機能」）におけるデータの取り扱いについて説明するものです。
-      本拡張機能は個人開発者 mock-n3 により開発・提供されています。
+      本プライバシーポリシーは、「CO[:V]」のChrome拡張機能（以下「本拡張機能」）とMacアプリ（以下「本アプリ」）に共通のものです。両方に当てはまることは「本製品」と書き、扱いが違うところは分けて書きます。
+      本製品は個人開発者 mock-n3 により開発・提供されています。
     </p>
     <p>
-      CO[:V]は、プレーンなMarkdown（.md）ファイルでタスクを管理するChrome拡張機能です。
-      ユーザーのプライバシーを最大限尊重し、通常のタスク管理を端末内で完結させます。任意のAIアシスト（AI日付診断を含む）をユーザーが明示的に実行した場合だけ、本ポリシーに記載する必要最小限のタスク情報をOpenAIへ送信します。
+      CO[:V]は、プレーンなMarkdown（.md）ファイルでタスクを管理する製品です。
+      ユーザーのプライバシーを最大限尊重し、通常のタスク管理を端末内で完結させます。任意のAIアシストをユーザーが明示的に実行した場合だけ、本ポリシーの「4. AI連携について」に記載する情報をAIの提供元へ送信します。
     </p>
   </section>
 
   <section class="section">
     <h2 class="section-title">2. 保存されるデータ</h2>
-    <p>本拡張機能は以下のデータをユーザーのデバイス上にのみ保存します。</p>
+    <p>本製品は、以下のデータをユーザーのデバイス上にのみ保存します。</p>
+    <h3 class="subsection-title">Chrome拡張機能</h3>
 
     <div style="overflow-x:auto">
     <table class="data-table">
@@ -486,11 +487,29 @@
         <li><strong>ローカルフォルダ（File System Access API）</strong> - ユーザーが指定したローカルフォルダに直接保存されます</li>
       </ul>
     </div>
+
+    <h3 class="subsection-title">Macアプリ</h3>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>データの種類</th><th>保存場所</th><th>目的</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>タスクデータ（Markdownファイル）</td><td>ユーザーが選んだフォルダ</td><td>タスクの管理・表示</td></tr>
+        <tr><td>アプリの設定（表示の設定、使うAIとモデル、同意の記録、使ったAI機能の種類と時刻、選んだフォルダの場所）</td><td><code>~/Library/Application Support/COV/</code></td><td>ユーザー設定の保持</td></tr>
+        <tr><td>AIアシストの会話（直近60件まで。入力した文、AIの返答、取り込んだファイルの名前）</td><td><code>~/Library/Application Support/COV/</code>（本人だけが読める設定）</td><td>会話の続きの表示</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>会話は「新しい会話」を選ぶと消えます。取り込んだファイルの中身は、会話の記録に残しません。本アプリはAPIキーを保存しません。</p>
+    <div class="info-box">
+      クラウドと同期するフォルダを保存先に選んだ場合、ファイルはそのサービスによって同期されます。この同期は本製品が行うものではなく、各サービスの規約に従います。
+    </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">3. 自動収集しないデータ</h2>
-    <p>ユーザーがタスク本文へ任意に入力した内容を除き、本拡張機能は以下のデータを<strong>自動収集しません</strong>：</p>
+    <p>ユーザーがタスク本文へ任意に入力した内容を除き、本製品は以下のデータを<strong>自動収集しません</strong>：</p>
     <ul>
       <li>個人を特定できる情報（氏名、メールアドレス等）</li>
       <li>閲覧履歴やブラウジングデータ</li>
@@ -500,15 +519,18 @@
       <li>その他いかなる形式のユーザートラッキングデータ</li>
     </ul>
     <div class="info-box">
-      通常のタスク管理では外部サーバーへのデータ送信を行いません。任意のAIアシスト（AI日付診断を含む）については次項をご確認ください。
+      通常のタスク管理では外部サーバーへのデータ送信を行いません。任意のAIアシストについては次項をご確認ください。
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">4. AI連携について</h2>
+    <p>AIアシストは任意の機能で、通常のタスク管理には不要です。本製品に共通して、送信する内容を説明して同意を得たあと、ユーザーが実行した場合だけ送信します。提案は、ユーザーが確認して反映を確定するまでタスクを変更しません。開発者が運営するサーバーは経由せず、開発者が内容を受信・閲覧することはありません。</p>
+
+    <h3 class="subsection-title">【Chrome拡張機能】機能と同意</h3>
     <p>本拡張機能は、macOSで利用できる任意機能「AIアシスト」（タスクプランナー・カスタム指示・AIタスク診断。AIタスク診断のリスケジュールで使うAI日付診断を含む）を提供します。これらの機能は通常のタスク管理には不要であり、ユーザーが送信内容と利用目的を確認して「AIアシストの利用」に同意し、各機能の実行ボタン（「提案を作る」「診断を開始」など）を押した場合だけ実行されます。同意した記録はお使いの端末内にのみ保存され、2回目以降は同意画面を表示しません。送信内容の説明を改訂した場合は、あらためて同意を求めます。</p>
 
-    <h3 class="subsection-title">送信するデータと目的</h3>
+    <h3 class="subsection-title">【Chrome拡張機能】送信するデータと目的</h3>
     <p>タスクの計画・整理・診断の提案を生成するため、次の情報を、MacのCO[:V] Native HostとCodex CLIを通じてOpenAIへ送信します。</p>
     <ul>
       <li>ユーザーが入力した文（やりたいこと・指示）</li>
@@ -519,7 +541,7 @@
     </ul>
     <p>本拡張機能が送信するのは上記の項目だけです。Vaultのパス、Markdownファイル全体、APIキー、閲覧履歴、Webページ内容、位置情報、端末識別情報、アナリティクスは送信しません。</p>
 
-    <h3 class="subsection-title">処理経路とユーザー操作</h3>
+    <h3 class="subsection-title">【Chrome拡張機能】処理経路とユーザー操作</h3>
     <ul>
       <li>拡張機能から同一端末上のNative Hostへ、必要最小限の診断スナップショットを送信します</li>
       <li>Native HostはVaultを直接読み書きせず、Codex CLIを実行してOpenAIから日付提案を受け取ります</li>
@@ -527,7 +549,7 @@
       <li>開発者が運営するサーバーを経由せず、開発者がタスク内容を受信・閲覧することはありません</li>
     </ul>
 
-    <h3 class="subsection-title">Codex CLIに対する制限</h3>
+    <h3 class="subsection-title">【Chrome拡張機能】Codex CLIに対する制限</h3>
     <p>Codex CLIはユーザーのMac上で動作するため、しくみの上ではMac内のファイルを読むことができます。上記の送信内容を超える情報がAI処理へ取り込まれることを避けるため、本拡張機能のNative Hostは次の制限のもとでCodex CLIを起動します。</p>
     <ul>
       <li>書き込みを許可しないサンドボックス（<code>--sandbox read-only</code>）で実行し、ユーザーのCodex設定・スキル・プラグインを読み込みません</li>
@@ -536,19 +558,47 @@
       <li>上記の制限が入っていない旧版のNative Hostでは、AIアシストを実行しません（更新手順を表示します）</li>
     </ul>
 
-    <h3 class="subsection-title">APIキー設定</h3>
+    <h3 class="subsection-title">【Chrome拡張機能】APIキー設定</h3>
     <p>設定画面で任意に保存したAI APIキーはChrome Storage APIのローカル領域にのみ保持され、VaultやExport ZIPには含まれず、開発者へ送信されません。Mac向けAIアシスト（AI日付診断を含む）はこの設定値ではなく、ユーザー自身がログインしたCodex CLIを利用します。</p>
+
+    <h3 class="subsection-title">【Macアプリ】送信先と同意</h3>
+    <p>本アプリは、ユーザーのMacに入っているCodex CLIまたはClaudeのCLIを、ユーザー自身のログインで実行します。送信先は、Codexを選んだ場合はOpenAI、Claudeを選んだ場合はAnthropicです。同意はAIごとに得て、記録は端末内にのみ保存します。同意はいつでも設定から取り消せ、送信内容の説明を改訂した場合はあらためて同意を求めます。</p>
+
+    <h3 class="subsection-title">【Macアプリ】送信するデータと目的</h3>
+    <p>タスクの計画・整理・診断・取り込みの提案を生成するため、また使い方の質問に答えるため、依頼の内容に応じて次の情報を送信します。使い方の質問では、入力した文と使い方についての直近の会話だけを送信し、タスクは送信しません。</p>
+    <ul>
+      <li>ユーザーが入力した文と、続きを依頼するときの直近の会話、表示中の提案</li>
+      <li>対象と関連するタスクの名前、説明、期日、優先度、Focus Points、作業実績、タグ、ゴール（名前・期日・完了条件）、親子関係、着手状態</li>
+      <li>登録タグの一覧と使用件数（タグの整理では、タグごとの例としてタスク名も）</li>
+      <li>見積もりの参考にする完了タスクの名前と作業実績</li>
+      <li>日付の診断では、候補外のタスクは日別の合計Focus Pointsだけ</li>
+      <li><strong>ユーザーが取り込むもの:</strong> 貼り付けた文、ファイルの名前、画像（PNG・JPEG・WebP）、PDF・Word・Markdown・テキストのファイルから読み取った文字。文字の入っていないPDFは、ページを画像にしたもの</li>
+    </ul>
+    <p>取り込むファイルはMacの中で読み取り、ユーザーが依頼を送信するまで外部へ送りません。画像は必要に応じて縮小し、PDFとWordは元のファイルそのものを送りません。タスクの保存先の場所、保存先のMarkdownファイルそのもの、位置情報、端末識別情報、アナリティクスは送信しません。</p>
+    <div class="warn-box">
+      議事録やメールには、ほかの人の名前・連絡先・発言が含まれることがあります。取り込むと、それらもAIの提供元へ送信されます。送信してよい内容かどうかを、所属先の決まりなども含めて確かめてから取り込んでください。
+    </div>
+
+    <h3 class="subsection-title">【Macアプリ】AIに対する制限</h3>
+    <ul>
+      <li>空の作業フォルダで起動し、コマンドの実行・ファイルの参照・Webの利用に使う機能と、ユーザーのCLI設定の読み込みを無効にします</li>
+      <li>CLIには、会話の記録を残さない指定をして実行します。処理のために作る一時ファイルは、終わったら削除します</li>
+      <li>送信していない資格情報・秘密鍵・トークンに相当する文字列が結果に含まれていた場合は、その結果全体を破棄してユーザーに通知します</li>
+      <li>接続テストでは短い固定の文だけを送り、タスクは送信しません</li>
+    </ul>
 
     <div class="warn-box">
       AI機能をご利用の場合、送信されるデータの取り扱いについては、各AIサービス提供者のプライバシーポリシーもご確認ください。
       <ul style="margin-top:0.5rem;margin-bottom:0">
         <li><a href="https://openai.com/privacy" target="_blank" rel="noopener">OpenAI プライバシーポリシー</a></li>
+        <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic プライバシーポリシー</a>（Macアプリ）</li>
       </ul>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">5. 使用する権限</h2>
+    <h3 class="subsection-title">Chrome拡張機能</h3>
     <p>本拡張機能はManifest V3に基づき、以下の最小限の権限のみを使用します。</p>
 
     <div style="overflow-x:auto">
@@ -579,6 +629,9 @@
     <div class="info-box">
       本拡張機能は、ウェブページの内容へのアクセス権限やリモートコード実行の権限を要求しません。
     </div>
+
+    <h3 class="subsection-title">Macアプリ</h3>
+    <p>本アプリは、ユーザーが選んだフォルダのタスクを読み書きし、取り込みのためにユーザーが選んだファイルを読み取ります。AIアシストを使う場合は、Macに入っているCodex CLIまたはClaudeのCLIを起動します。</p>
   </section>
 
   <section class="section">
@@ -592,23 +645,23 @@
   <section class="section">
     <h2 class="section-title">7. 第三者へのデータ提供</h2>
     <p>
-      本拡張機能は、いかなる第三者に対してもユーザーのデータを販売、取引、貸与、または共有しません。
-      ユーザーが任意のAIアシスト（AI日付診断を含む）に同意して実行した際にOpenAIへ送信される必要最小限のデータを除き、ユーザーのデータがデバイス外に出ることはありません。
+      本製品は、いかなる第三者に対してもユーザーのデータを販売、取引、貸与、または共有しません。
+      ユーザーが任意のAIアシストに同意して実行した際に、AIの提供元（OpenAI、Macアプリでは選択によりAnthropic）へ送信される「4. AI連携について」記載のデータを除き、本製品がユーザーのデータをデバイス外へ送信することはありません。
     </p>
   </section>
 
   <section class="section">
     <h2 class="section-title">8. Cookie・トラッキング技術</h2>
     <p>
-      本拡張機能はCookie、ウェブビーコン、ピクセルタグ、その他のトラッキング技術を一切使用しません。
+      本製品はCookie、ウェブビーコン、ピクセルタグ、その他のトラッキング技術を一切使用しません。
     </p>
   </section>
 
   <section class="section">
     <h2 class="section-title">9. 子供のプライバシー</h2>
     <p>
-      本拡張機能は特定の年齢層を対象としたものではなく、意図的に子供から個人情報を収集することはありません。
-      ユーザーは、AIアシストへ送信したくない個人情報や機密情報をタスク本文へ含めないでください。
+      本製品は特定の年齢層を対象としたものではなく、意図的に子供から個人情報を収集することはありません。
+      ユーザーは、AIアシストへ送信したくない個人情報や機密情報を、タスク本文・依頼の文・取り込むファイルへ含めないでください。
     </p>
   </section>
 
@@ -616,7 +669,7 @@
     <h2 class="section-title">10. プライバシーポリシーの変更</h2>
     <p>
       本プライバシーポリシーは必要に応じて更新されることがあります。
-      重要な変更がある場合は、拡張機能のアップデートを通じてお知らせします。
+      重要な変更がある場合は、本製品のアップデートを通じてお知らせします。
       最新のプライバシーポリシーは常にこのページでご確認いただけます。
     </p>
     <p>
@@ -657,6 +710,12 @@
     <p>
       v1.1.5では、ゴールの並び替えが反映されないことがある不具合を修正しました。並び順は従来どおりユーザーの端末内のVaultに保存されます。送信する情報、利用目的、同意の手順、拡張機能の権限は変更していません。
     </p>
+    <p>
+      v1.1.6では、タグやゴールの名前を変更・削除したときにタスクのIDと親子のつながりが失われる不具合を修正し、Mac向けAIアシストが使うCodexのモデルを、利用できる新しいモデルから自動で選ぶようにしました（最新の設定用ZIPでの再設定が1回必要です）。モデルの一覧を確認するときに、タスクの情報は送信しません。送信する情報、利用目的、同意の手順、拡張機能の権限は変更していません。
+    </p>
+    <p>
+      2026年12月30日、本ポリシーをChrome拡張機能とMacアプリの共通のものに改め、Macアプリでのデータの保存・送信・取り込みについての記載を加えました。Chrome拡張機能でのデータの取り扱いは変わりません。
+    </p>
   </section>
 
   <section class="section">
@@ -683,27 +742,28 @@
   <div class="summary-card">
     <h3>Summary</h3>
     <div class="summary-item"><span class="summary-icon">&#x2714;</span> Standard task management does not transmit task data externally</div>
-    <div class="summary-item"><span class="summary-icon">&#x2714;</span> All data is stored in your browser or local filesystem</div>
+    <div class="summary-item"><span class="summary-icon">&#x2714;</span> All data is stored in your browser or in files on your device</div>
     <div class="summary-item"><span class="summary-icon">&#x2714;</span> No analytics or tracking of any kind</div>
     <div class="summary-item"><span class="summary-icon">&#x2714;</span> No user accounts or server-side storage</div>
-    <div class="summary-item"><span class="summary-icon">&#x2714;</span> The optional Mac AI Assist (including the AI date diagnosis) sends only the disclosed minimum task data to OpenAI after consent</div>
+    <div class="summary-item"><span class="summary-icon">&#x2714;</span> The optional AI Assist sends the disclosed data to the AI provider only when you run it after consent (OpenAI for the Chrome extension; your choice of OpenAI or Anthropic for the Mac app)</div>
   </div>
 
   <section class="section">
     <h2 class="section-title">1. Introduction</h2>
     <p>
-      This Privacy Policy describes how the Chrome extension "CO[:V]" (the "Extension") handles data.
-      The Extension is developed and maintained by mock-n3, an individual developer based in Japan.
+      This Privacy Policy covers both the Chrome extension (the "Extension") and the Mac app (the "App") of "CO[:V]". Matters that apply to both refer to the "Products", and differences are described separately.
+      The Products are developed and maintained by mock-n3, an individual developer based in Japan.
     </p>
     <p>
-      CO[:V] is a Chrome extension that manages tasks using plain Markdown (.md) files.
-      It is designed with the utmost respect for user privacy and keeps standard task management on the device. Only when the user explicitly invokes the optional AI Assist (including the AI date diagnosis) does it send the minimum task data described in this policy to OpenAI.
+      CO[:V] manages tasks using plain Markdown (.md) files.
+      It is designed with the utmost respect for user privacy and keeps standard task management on the device. Only when the user explicitly invokes the optional AI Assist does it send the data described in section 4 to the AI provider.
     </p>
   </section>
 
   <section class="section">
     <h2 class="section-title">2. Data Stored</h2>
-    <p>The Extension stores the following data only on the user's device:</p>
+    <p>The Products store the following data only on the user's device.</p>
+    <h3 class="subsection-title">Chrome extension</h3>
 
     <div style="overflow-x:auto">
     <table class="data-table">
@@ -742,11 +802,29 @@
         <li><strong>Local folder (File System Access API)</strong> - Data is saved directly to a user-specified local folder</li>
       </ul>
     </div>
+
+    <h3 class="subsection-title">Mac app</h3>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>Data Type</th><th>Storage Location</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Task data (Markdown files)</td><td>The folder chosen by the user</td><td>Task management and display</td></tr>
+        <tr><td>App settings (display settings, selected AI and model, consent record, type and time of AI features used, and the location of the chosen folder)</td><td><code>~/Library/Application Support/COV/</code></td><td>Preserving user preferences</td></tr>
+        <tr><td>AI Assist conversation (up to the latest 60 messages: text entered, AI replies, and names of imported files)</td><td><code>~/Library/Application Support/COV/</code> (readable only by the user)</td><td>Showing the conversation again</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The conversation is deleted when the user chooses to start a new conversation. The contents of imported files are not kept in the conversation record. The App does not store API keys.</p>
+    <div class="info-box">
+      If the user chooses a folder that is synced to a cloud service, that service syncs the files. This syncing is not performed by the Products and is subject to that service's terms.
+    </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">3. Data Not Collected Automatically</h2>
-    <p>Except for content that users voluntarily enter into task fields, the Extension does <strong>not</strong> automatically collect any of the following:</p>
+    <p>Except for content that users voluntarily enter into task fields, the Products do <strong>not</strong> automatically collect any of the following:</p>
     <ul>
       <li>Personally identifiable information (name, email, etc.)</li>
       <li>Browsing history or browsing data</li>
@@ -762,9 +840,12 @@
 
   <section class="section">
     <h2 class="section-title">4. AI Integration</h2>
+    <p>AI Assist is optional and not required for standard task management. In both Products, data is sent only when the user runs a feature after reviewing the disclosure and giving consent. Suggestions do not change tasks until the user reviews and applies them. No server operated by the developer is involved, and the developer does not receive or read the content.</p>
+
+    <h3 class="subsection-title">[Chrome extension] Features and consent</h3>
     <p>The Extension provides optional "AI Assist" features on macOS (Task Planner, Custom Instructions, and AI Task Diagnosis, including the AI date diagnosis used for rescheduling). They are not required for standard task management. They run only after the user reviews the disclosure, consents to "AI Assist", and clicks a run button (such as Create Suggestions or Start Diagnosis). The record of that consent is stored only on the user's own device, so the disclosure screen is not shown again on later runs. If the disclosure is revised, consent is requested again.</p>
 
-    <h3 class="subsection-title">Data sent and purpose</h3>
+    <h3 class="subsection-title">[Chrome extension] Data sent and purpose</h3>
     <p>To generate planning, organizing, and diagnosis suggestions, the following is sent to OpenAI through the local CO[:V] Native Host and Codex CLI:</p>
     <ul>
       <li>Text the user enters (what they want to do, or instructions)</li>
@@ -775,7 +856,7 @@
     </ul>
     <p>Vault paths, complete Markdown files, API keys, browsing history, website content, location, device identifiers, and analytics are not sent.</p>
 
-    <h3 class="subsection-title">Processing and user control</h3>
+    <h3 class="subsection-title">[Chrome extension] Processing and user control</h3>
     <ul>
       <li>The Extension sends a bounded diagnosis snapshot to the Native Host on the same device</li>
       <li>The Native Host does not read or write the Vault; it invokes the Codex CLI to obtain date suggestions from OpenAI</li>
@@ -783,20 +864,57 @@
       <li>No server operated by the developer is involved, and the developer does not receive or read task content</li>
     </ul>
 
-    <h3 class="subsection-title">API key settings</h3>
+    <h3 class="subsection-title">[Chrome extension] Restrictions on the Codex CLI</h3>
+    <p>The Codex CLI runs on the user's Mac and is technically able to read files on it. To keep information beyond the data listed above from entering AI processing, the Native Host starts the Codex CLI under these restrictions:</p>
+    <ul>
+      <li>It runs in a sandbox that does not permit writing (<code>--sandbox read-only</code>) and does not load the user's Codex settings, skills, or plugins</li>
+      <li>Features used for file access, command execution, browser control, and computer control are disabled</li>
+      <li>Returned suggestions are screened, and if they contain strings resembling credentials, private keys, or tokens that were not sent, the entire result is discarded and the user is notified</li>
+      <li>AI Assist does not run with an older Native Host that lacks these restrictions (update steps are shown)</li>
+    </ul>
+
+    <h3 class="subsection-title">[Chrome extension] API key settings</h3>
     <p>AI API keys optionally saved in Settings remain in Chrome Storage on the device, are excluded from Vault and exported ZIP files, and are not sent to the developer. Mac AI Assist uses the user's signed-in Codex CLI rather than these saved settings.</p>
+
+    <h3 class="subsection-title">[Mac app] Recipient and consent</h3>
+    <p>The App runs the Codex CLI or the Claude CLI installed on the user's Mac, using the user's own sign-in. Data is sent to OpenAI when Codex is selected and to Anthropic when Claude is selected. Consent is obtained separately for each AI, and the record is stored only on the device. Consent can be withdrawn in the settings at any time, and is requested again if the disclosure is revised.</p>
+
+    <h3 class="subsection-title">[Mac app] Data sent and purpose</h3>
+    <p>To generate planning, organizing, diagnosis, and import suggestions, and to answer questions about how to use the App, the following is sent depending on the request. For how-to questions, only the text entered and the recent how-to conversation are sent, not tasks:</p>
+    <ul>
+      <li>Text the user enters and, for follow-up requests, the recent conversation and the suggestions on screen</li>
+      <li>For target and related tasks: title, description, due date, priority, Focus Points, work records, tags, goal (title, due date, completion criteria), parent-child relationships, and work status</li>
+      <li>The list of registered tags with usage counts (when organizing tags, also example task titles for each tag)</li>
+      <li>Titles and work records of completed tasks used as estimation references</li>
+      <li>For the date diagnosis, non-candidate tasks are sent only as aggregate Focus Points by date</li>
+      <li><strong>Items the user imports:</strong> pasted text, file names, images (PNG, JPEG, WebP), and text extracted from PDF, Word, Markdown, and text files. For PDFs that contain no text, the pages converted to images</li>
+    </ul>
+    <p>Imported files are read on the Mac and nothing is sent until the user submits the request. Images are reduced in size when necessary, and the original PDF and Word files themselves are not sent. The location of the task folder, the Markdown files in it, location data, device identifiers, and analytics are not sent.</p>
+    <div class="warn-box">
+      Meeting notes and emails may contain other people's names, contact details, and statements. Importing them sends that information to the AI provider as well. Before importing, please confirm that the content may be sent, including under the rules of your organization.
+    </div>
+
+    <h3 class="subsection-title">[Mac app] Restrictions on the AI</h3>
+    <ul>
+      <li>The CLI starts in an empty working folder, with features for command execution, file access, and web use, and the loading of the user's CLI settings, disabled</li>
+      <li>The CLI is run with options that keep no session record. Temporary files created for processing are deleted afterward</li>
+      <li>If a result contains strings resembling credentials, private keys, or tokens that were not sent, the entire result is discarded and the user is notified</li>
+      <li>The connection test sends only a short fixed message and no tasks</li>
+    </ul>
 
     <div class="warn-box">
       If you use the AI features, please also review the privacy policies of the respective AI service providers
       for information on how they handle the data sent to their APIs:
       <ul style="margin-top:0.5rem;margin-bottom:0">
         <li><a href="https://openai.com/privacy" target="_blank" rel="noopener">OpenAI Privacy Policy</a></li>
+        <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic Privacy Policy</a> (Mac app)</li>
       </ul>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">5. Permissions Used</h2>
+    <h3 class="subsection-title">Chrome extension</h3>
     <p>The Extension uses only the following minimal permissions under Manifest V3:</p>
 
     <div style="overflow-x:auto">
@@ -827,6 +945,9 @@
     <div class="info-box">
       The Extension does not request access to web page content or remote code execution permissions.
     </div>
+
+    <h3 class="subsection-title">Mac app</h3>
+    <p>The App reads and writes tasks in the folder chosen by the user and reads files the user selects for import. When AI Assist is used, it starts the Codex CLI or the Claude CLI installed on the Mac.</p>
   </section>
 
   <section class="section">
@@ -840,23 +961,23 @@
   <section class="section">
     <h2 class="section-title">7. Third-Party Data Sharing</h2>
     <p>
-      The Extension does not sell, trade, lend, or share user data with any third party.
-      Except for the minimum data sent to OpenAI after the user consents to and invokes the optional AI Assist (including the AI date diagnosis), user data never leaves the device.
+      The Products do not sell, trade, lend, or share user data with any third party.
+      Except for the data described in section 4, sent to the AI provider (OpenAI or, if selected in the Mac app, Anthropic) after the user consents to and invokes the optional AI Assist, the Products do not send user data off the device.
     </p>
   </section>
 
   <section class="section">
     <h2 class="section-title">8. Cookies and Tracking Technologies</h2>
     <p>
-      The Extension does not use cookies, web beacons, pixel tags, or any other tracking technologies.
+      The Products do not use cookies, web beacons, pixel tags, or any other tracking technologies.
     </p>
   </section>
 
   <section class="section">
     <h2 class="section-title">9. Children's Privacy</h2>
     <p>
-      The Extension is not targeted at any specific age group and does not intentionally collect personal information from children.
-      Users should not include personal or confidential information in task text if they do not want it sent by AI Assist.
+      The Products are not targeted at any specific age group and do not intentionally collect personal information from children.
+      Users should not include personal or confidential information in task text, requests, or imported files if they do not want it sent by AI Assist.
     </p>
   </section>
 
@@ -864,7 +985,7 @@
     <h2 class="section-title">10. Changes to This Policy</h2>
     <p>
       This Privacy Policy may be updated from time to time.
-      Significant changes will be communicated through extension updates.
+      Significant changes will be communicated through product updates.
       The latest version of this Privacy Policy is always available on this page.
     </p>
     <p>
@@ -905,6 +1026,12 @@
     <p>
       Version 1.1.5 fixes an issue where reordering goals was sometimes not applied. The goal order is stored in the Vault on the user's device as before. The information sent, the purpose of use, the consent flow, and extension permissions are unchanged.
     </p>
+    <p>
+      Version 1.1.6 fixes an issue where renaming or deleting a tag or goal removed task IDs and parent-child links, and makes the optional Mac AI Assist automatically choose from the newer Codex models available to the user (one re-run of setup with the latest setup ZIP is required). No task information is sent when checking the list of models. The information sent, the purpose of use, the consent flow, and the extension permissions are unchanged.
+    </p>
+    <p>
+      On December 30, 2026, this policy was revised to cover both the Chrome extension and the Mac app, adding how the Mac app stores, sends, and imports data. The Chrome extension's handling of data is unchanged.
+    </p>
   </section>
 
   <section class="section">
@@ -926,7 +1053,7 @@
 </main>
 
 <footer class="footer">
-  <p>&copy; 2026 mock-n3. CO[:V] v1.1.5</p>
+  <p>&copy; 2026 mock-n3. CO[:V]</p>
 </footer>
 
 <script>
